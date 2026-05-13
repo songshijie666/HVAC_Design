@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <title>HVAC 暖通设计工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== 顶栏 ========== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">❄</span>
+        <span class="brand-title">HVAC 暖通设计工具</span>
+      </div>
+      <div class="brand-sub">开源 · 零安装 · 浏览器即用</div>
+    </div>
+  </header>
+
+  <!-- ========== 主内容 ========== -->
+  <main class="container">
+
+    <!-- 面包屑 + 返回按钮（首页之外显示） -->
+    <div id="nav-bar" class="nav-bar" hidden>
+      <button id="btn-back" class="btn btn-ghost" type="button">← 返回</button>
+      <nav id="breadcrumb" class="breadcrumb" aria-label="breadcrumb"></nav>
+    </div>
+
+    <!-- 动态渲染区域（首页 / 菜单 / 内容） -->
+    <section id="view" class="view"></section>
+
+    <!-- 联系方式（仅首页显示） -->
+    <aside id="contact-box" class="contact-box" hidden>
+      <div class="contact-title">联系方式</div>
+      <div class="contact-line">
+        <span class="contact-name"></span>
+        <span class="contact-sep">·</span>
+        <span>手机号 / 微信号：<strong class="contact-phone"></strong></span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 HVAC 暖通设计工具</span>
+    <span class="footer-sep">·</span>
+    <a href="https://github.com/songshijie666/HVAC_Design" target="_blank" rel="noopener">GitHub 仓库</a>
+  </footer>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 脚本：config 在前，main 在后 -->
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+/* ============================================================
+ * style.css  —  HVAC 暖通设计工具 样式表
+ * 仅适配电脑端，无响应式，遵循 URS 7.x UI 规范
+ * ============================================================ */
+
+/* ===== 1. 基础重置 ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #F8FAFC;
+  color: #1F2937;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a { color: #2C3E50; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ===== 2. 顶部品牌栏 ===== */
+.topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1F2937;
+}
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: #2C3E50;
+  color: #FFF;
+  font-size: 16px;
+}
+.brand-sub { color: #6B7280; font-size: 13px; }
+
+/* ===== 3. 主容器 ===== */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== 4. 导航栏（面包屑 + 返回） ===== */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.btn-back, .btn-ghost {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  color: #1F2937;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.btn-ghost:hover { background: #F8FAFC; }
+
+.breadcrumb {
+  color: #6B7280;
+  font-size: 13px;
+}
+.breadcrumb .crumb {
+  cursor: pointer;
+  color: #6B7280;
+}
+.breadcrumb .crumb:hover { color: #2C3E50; text-decoration: underline; }
+.breadcrumb .crumb-current {
+  font-weight: 700;
+  color: #1F2937;
+  cursor: default;
+}
+.breadcrumb .sep {
+  margin: 0 6px;
+  color: #9CA3AF;
+}
+
+/* ===== 5. 视图区 ===== */
+.view {
+  background: transparent;
+}
+
+/* ----- 5.1 首页大标题 ----- */
+.home-hero {
+  text-align: center;
+  padding: 40px 20px 30px;
+}
+.home-hero h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  color: #1F2937;
+  letter-spacing: 0.5px;
+}
+.home-hero p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 14px;
+}
+
+/* ----- 5.2 菜单卡片栅格 ----- */
+.menu-grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+/* 首页 4 个按钮，2 列 */
+.menu-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.menu-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.menu-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.menu-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 24px 18px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1F2937;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.menu-card:hover {
+  background: #F8FAFC;
+  border-color: #2C3E50;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
+}
+.menu-card .num {
+  display: block;
+  color: #9CA3AF;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.menu-card .name {
+  color: #1F2937;
+  font-size: 15px;
+}
+
+/* 首页 4 卡片专用样式 */
+.menu-grid.home-cards .menu-card {
+  padding: 36px 22px;
+  font-size: 18px;
+}
+.menu-grid.home-cards .menu-card .ic {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: #2C3E50;
+}
+
+/* ===== 6. 内容页（TXT / PDF） ===== */
+.content-page {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 24px;
+  margin-top: 8px;
+}
+.content-page h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: #1F2937;
+}
+
+/* ----- 6.1 状态提示 ----- */
+.status-loading,
+.status-empty,
+.status-error {
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #6B7280;
+}
+.status-loading { background: #F8FAFC; }
+.status-empty   { background: #FEF3C7; color: #92400E; }
+.status-error   { background: #FEE2E2; color: #991B1B; }
+
+/* ----- 6.2 设计说明模板表单 ----- */
+.form-card {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.form-card h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #1F2937;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 18px;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #1F2937;
+}
+.form-label .unit { color: #9CA3AF; font-size: 12px; }
+.form-label .badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #D1FAE5;
+  color: #065F46;
+  margin-left: 6px;
+}
+.form-label .badge.required {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.form-input {
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  background: #FFFFFF;
+  color: #1F2937;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.form-input:focus {
+  border-color: #2C3E50;
+  box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.10);
+}
+.form-input::placeholder { color: #9CA3AF; font-size: 12px; }
+
+/* 校验未通过时高亮 */
+.input-error,
+.form-input.input-error {
+  border-color: #DC2626 !important;
+  background: #FEF2F2;
+}
+
+/* ----- 6.3 表单按钮区 ----- */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.btn {
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  border: 1px solid transparent;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn-primary {
+  background: #2C3E50;
+  color: #FFFFFF;
+  border-color: #2C3E50;
+}
+.btn-primary:hover { background: #1F2D3D; border-color: #1F2D3D; }
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: #1F2937;
+  border-color: #E5E7EB;
+}
+.btn-secondary:hover { background: #F8FAFC; }
+
+/* ----- 6.4 输出区 ----- */
+.output-area { margin-top: 18px; }
+.output-area h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: #1F2937;
+}
+
+.text-output {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 14px;
+  font-family: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #1F2937;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 560px;
+  overflow: auto;
+  margin: 0;
+}
+
+.output-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* ----- 6.5 PDF 嵌入 ----- */
+.pdf-frame {
+  width: 100%;
+  height: 720px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background: #F8FAFC;
+}
+.pdf-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* ===== 7. 联系方式 ===== */
+.contact-box {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-top: 28px;
+  text-align: center;
+  color: #1F2937;
+}
+.contact-title {
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.contact-line { font-size: 14px; }
+.contact-line strong {
+  color: #2C3E50;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.contact-sep { color: #9CA3AF; margin: 0 8px; }
+
+/* ===== 8. Footer ===== */
+.footer {
+  max-width: 1180px;
+  margin: 30px auto 24px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #9CA3AF;
+}
+.footer a { color: #6B7280; }
+.footer-sep { margin: 0 6px; color: #E5E7EB; }
+
+/* ===== 9. Toast 提示 ===== */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  min-width: 220px;
+  max-width: 360px;
+  background: #1F2937;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  z-index: 100;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.toast.toast-error { background: #991B1B; }
+.toast.toast-success { background: #065F46; }
